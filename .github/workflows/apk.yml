@@ -1,29 +1,20 @@
-name: GEDIK APK
-
-on:
-  push:
-  workflow_dispatch:
-
+name: APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - run: unzip GEDIK.zip
-
-      - run: gradle -p GEDIK/GEDIK assembleDebug
-
+      - run: gradle -p GEDIK assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GEDIK-apk
-          path: GEDIK/GEDIK/app/build/outputs/apk/debug/*.apk
+          path: GEDIK/app/build/outputs/apk/debug/*.apk
